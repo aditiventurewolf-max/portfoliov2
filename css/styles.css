@@ -197,6 +197,66 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   transition: opacity 0.28s ease, transform 0.28s ease;
 }
 
+/* Hero proof tag — small link that previews the Automation section */
+.hero-proof-tag {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.hero-proof-tag:hover {
+  color: rgba(255,255,255,0.92);
+  border-color: rgba(255,255,255,0.32);
+  background: rgba(255,255,255,0.04);
+}
+
+/* Hero stats — quantified proof bar under the headline */
+.hero-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px 48px;
+  max-width: 760px;
+}
+.hero-stats li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 96px;
+}
+.hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(255,255,255,0.92);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.42);
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .hero-stats { gap: 20px 28px; }
+  .hero-stat-value { font-size: 22px; }
+  .hero-stat-label { font-size: 10px; }
+}
+
 /* Scroll cue */
 .hero-scroll-cue {
   position: absolute;

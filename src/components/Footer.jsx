@@ -3,7 +3,7 @@ export default function Footer() {
     <footer>
       <div className="footer-inner">
         <span className="footer-name">Aditi Agrawal</span>
-        <span>Made with curiosity (and coffee) · 2025</span>
+        <span>Made with curiosity (and coffee) · 2026</span>
       </div>
     </footer>
   );

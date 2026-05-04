@@ -2,6 +2,26 @@ import { useState } from 'react';
 import Reveal from './Reveal.jsx';
 
 const CARDS = [
+  // ─── OPERATIONS ────────────────────────────────────────────
+  {
+    key: 'scaler-ops', category: 'operations',
+    tag: 'Operations · Scaler AI Labs',
+    title: "Running an AI Data Business from the Director's Office",
+    desc: 'Managed a cross-functional team of 8 and 15+ vendor relationships. Owned end-to-end delivery operations for an AI data infrastructure business. Built internal QA systems and reduced manual processing time by 30%.',
+  },
+  {
+    key: 'agri-gtm', category: 'operations',
+    tag: 'Operations · Consulting',
+    title: 'Restructuring a Go-to-Market for an Agri-SME in Ranchi',
+    desc: 'Diagnosed structural gaps across 4 distribution channels through field visits and stakeholder interviews. Delivered a phased go-to-market restructuring roadmap for a business with Rs. 40L in annual revenue.',
+  },
+  {
+    key: 'rasabera', category: 'operations',
+    tag: 'Operations · Field',
+    title: 'Last-Mile Welfare Delivery in Rasabera Village',
+    desc: 'Got 30 women access to Rs. 3,000/month in government welfare payments they were owed but not receiving. The bottleneck was not logistics. It was trust. Solved that first.',
+  },
+  // ─── EXISTING WRITING / ANALYSIS / STRATEGY ────────────────
   {
     key: 'petcare', category: 'writing',
     tag: 'Writing · The Daily Brief',
@@ -40,10 +60,18 @@ const CARDS = [
   },
 ];
 
-const FILTERS = ['all', 'writing', 'analysis', 'strategy'];
+const FILTERS = ['all', 'operations', 'writing', 'analysis', 'strategy'];
 
 export default function Work({ onOpen }) {
-  const [active, setActive] = useState('all');
+  // OPERATIONS is the default visible tab.
+  const [active, setActive] = useState('operations');
+
+  // Cards under OPERATIONS use the same component but don't have modal bodies
+  // in pieces.js yet — guard so the click is a no-op for those.
+  const handleOpen = (card) => {
+    if (card.category === 'operations') return;
+    onOpen(card.key);
+  };
 
   return (
     <section id="work">
@@ -52,7 +80,7 @@ export default function Work({ onOpen }) {
         <div className="work-sticky">
           <Reveal className="section-header">
             <span className="eyebrow">Selected Work</span>
-            <h2>Research, analysis,<br />and things I've written.</h2>
+            <h2>Things I've built,<br />fixed, and figured out.</h2>
           </Reveal>
           <Reveal className="work-filter">
             {FILTERS.map(f => (
@@ -71,6 +99,7 @@ export default function Work({ onOpen }) {
           <div className="work-grid">
             {CARDS.map((card, i) => {
               const show = active === 'all' || card.category === active;
+              const isOps = card.category === 'operations';
               return (
                 <Reveal
                   key={card.key}
@@ -81,7 +110,9 @@ export default function Work({ onOpen }) {
                   <span className="work-tag">{card.tag}</span>
                   <h3 className="work-title">{card.title}</h3>
                   <p className="work-desc">{card.desc}</p>
-                  <button className="work-read" onClick={() => onOpen(card.key)}>Read piece →</button>
+                  {!isOps && (
+                    <button className="work-read" onClick={() => handleOpen(card)}>Read piece →</button>
+                  )}
                 </Reveal>
               );
             })}

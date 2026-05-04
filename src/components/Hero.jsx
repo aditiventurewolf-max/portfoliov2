@@ -1,6 +1,13 @@
 import { useState, useEffect } from 'react';
 
-const WORDS = ['research', 'analyse', 'write', 'build', 'automate'];
+const WORDS = ['fix things', 'figure it out', 'build things'];
+
+const STATS = [
+  { value: '8', label: 'person team managed' },
+  { value: '15+', label: 'vendor relationships' },
+  { value: '30', label: 'families served' },
+  { value: '₹90k/mo', label: 'unlocked in welfare' },
+];
 
 export default function Hero() {
   const [wordIdx, setWordIdx] = useState(0);
@@ -33,6 +40,12 @@ export default function Hero() {
     visible:  { opacity: 1, transform: 'none',              transition: 'opacity 0.42s ease, transform 0.42s ease' },
   }[phase];
 
+  const scrollToAutomation = e => {
+    e.preventDefault();
+    const el = document.getElementById('automation');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <section id="hero">
       <div
@@ -44,12 +57,23 @@ export default function Hero() {
         style={{ transform: `translateY(${scrollY * -0.18}px)` }}
       />
       <div className="hero-inner">
-        <p className="hero-eyebrow">Researcher &amp; Writer &nbsp;·&nbsp; IIM Ranchi</p>
+        <p className="hero-eyebrow">Operator &nbsp;·&nbsp; Builder</p>
         <h1 className="hero-headline">
           <span className="hero-i">I&nbsp;</span>
           <span className="hero-word" style={wordStyle}>{WORDS[wordIdx]}</span>
           <span className="hero-dot">.</span>
         </h1>
+        <a href="#automation" className="hero-proof-tag" onClick={scrollToAutomation}>
+          Also building: AI agents that do the boring work →
+        </a>
+        <ul className="hero-stats" aria-label="Track record">
+          {STATS.map(s => (
+            <li key={s.label}>
+              <span className="hero-stat-value">{s.value}</span>
+              <span className="hero-stat-label">{s.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="hero-scroll-cue" aria-hidden="true">
         <div className="scroll-cue-line"><div className="scroll-cue-fill" /></div>

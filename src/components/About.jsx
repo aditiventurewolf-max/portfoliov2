@@ -7,12 +7,10 @@ export default function About() {
         <div className="about-layout">
           <Reveal className="about-text">
             <span className="eyebrow">About</span>
-            <h2>Jack of all trades.<br /><em>Master of some.</em></h2>
-            <p>I'm finishing my undergrad at IIM Ranchi while working on growth strategy, content marketing, and helping early-stage ventures find their voice. Curiosity is my driving force.</p>
-            <p>I believe the best businesses solve real problems with obsessive execution. Lately I've been building AI tools that handle the repetitive work so I can focus on the problems that actually require thinking.</p>
-            <div className="about-aside">
-              <strong>Money-back guarantee.</strong> Inspired by Dominos: if I don't fit into the role and organization in a week, you get your money back.
-            </div>
+            <h2>I don't think in tasks.<br /><em>I think in problems.</em></h2>
+            <p>I go deep until I understand something better than anyone else in the room. Then I fix it.</p>
+            <p>I've run operations for an AI data business, restructured a small company's entire go-to-market in Ranchi, and spent three days gossiping with women in a village just to get them government money they were owed. The problem is never what it looks like on paper.</p>
+            <p>I build things on the side too. AI agents, automation systems, research tools. Because interesting problems deserve better than manual work.</p>
             <div className="about-chips">
               <span>🐱 Cat person</span>
               <span>⏰ Alarm enthusiast</span>
