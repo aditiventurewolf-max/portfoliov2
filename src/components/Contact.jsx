@@ -8,7 +8,7 @@ export default function Contact() {
           <h2>Have a problem<br />worth solving?</h2>
           <p>I'm interested.</p>
           <a href="mailto:aditi.agrawal@scaler.com" className="contact-email">
-            aditi.agrawal@scaler.com
+            aditiagrawal2026@gmail.com
           </a>
           <div className="contact-links">
             <a href="https://linkedin.com/in/aditi-agrawal" target="_blank" rel="noopener">LinkedIn</a>
